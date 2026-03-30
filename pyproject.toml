@@ -1,0 +1,23 @@
+[project]
+name = "agentos-devtools"
+version = "0.1.0"
+description = "AgentOS DevTools MVP for observing and controlling long-running agent systems"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.30.0",
+  "pydantic>=2.8.0",
+  "httpx>=0.27.0",
+  "jinja2>=3.1.4",
+  "python-dotenv>=1.0.1",
+  "psycopg[binary]>=3.2.0"
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agentos_devtools*", "agentos_sdk*"]

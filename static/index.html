@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgentOS DevTools</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+    <header>
+      <h1>AgentOS DevTools</h1>
+      <div class="header-right">
+        <span id="live-pill" class="live-pill">Live</span>
+        <label for="session-select">Session</label>
+        <select id="session-select"></select>
+        <button id="refresh">Refresh</button>
+        <button id="seed-demo">Run Demo Trace</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Context Window Budget Manager</h2>
+        <div id="pressure-chip">Pressure: --</div>
+        <canvas id="context-chart" width="1200" height="240"></canvas>
+        <pre id="context-preview"></pre>
+      </section>
+
+      <section class="card two-col">
+        <div>
+          <h2>Agent Trace Debugger</h2>
+          <div class="trace-controls">
+            <label for="trace-scrubber">Replay</label>
+            <input id="trace-scrubber" type="range" min="0" max="0" value="0" />
+            <button id="trace-play">Play</button>
+            <span id="trace-step" class="mono">step 0/0</span>
+          </div>
+          <div id="trace-tree"></div>
+        </div>
+        <div>
+          <h2>Multi-Agent Topology Visualizer</h2>
+          <svg id="topology" width="520" height="320"></svg>
+          <div id="topology-cost"></div>
+          <div id="loop-hotspots"></div>
+        </div>
+      </section>
+
+      <section class="card two-col">
+        <div>
+          <h2>Prompt Version Control + Regression Engine</h2>
+          <div id="prompt-versions"></div>
+          <div id="prompt-matrix"></div>
+        </div>
+        <div>
+          <h2>AutoFix Ledger</h2>
+          <div id="fix-ledger"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Wow Lab: Narrative + Time Travel</h2>
+        <div class="wow-controls">
+          <button id="wow-story-btn">Generate Storyline</button>
+          <button id="wow-counterfactual-btn">Run Counterfactual</button>
+          <button id="wow-shockwave-btn">Run Causal Shockwave</button>
+          <button id="wow-apply-policy-btn">Apply This Policy</button>
+        </div>
+        <div class="two-col">
+          <div id="wow-story" class="item"></div>
+          <div id="wow-output" class="item"></div>
+        </div>
+        <div class="two-col wow-visuals">
+          <div class="item">
+            <h3>Baseline vs Counterfactual</h3>
+            <canvas id="wow-counterfactual-chart" width="520" height="200"></canvas>
+          </div>
+          <div class="item">
+            <h3>Causal Shockwave Graph</h3>
+            <svg id="wow-shockwave" width="520" height="220"></svg>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
